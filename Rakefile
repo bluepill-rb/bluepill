@@ -115,7 +115,7 @@ default_tasks << :steep if steep
 default_tasks << :mutant if mutant
 task default: default_tasks
 
-# Duel needs Ruby 3.4 or newer, so the Gemfile only installs it there
+# Duel needs Ruby 3.3 or newer, so the Gemfile only installs it there
 begin
   require "duel/rake_task"
   Duel::RakeTask.new

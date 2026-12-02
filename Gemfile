@@ -9,11 +9,11 @@ gem "rake"
 gem "syslog" if RUBY_VERSION >= "3.4"
 
 # Duel, with its plugin that counts the objects a benchmark leaves alive,
-# and StackProf for its profiles of regressions, need Ruby 3.4 or newer on
+# and StackProf for its profiles of regressions, need Ruby 3.3 or newer on
 # MRI
 group :development do
-  if RUBY_VERSION >= "3.4" && RUBY_ENGINE == "ruby"
-    gem "duel", ">= 0.3.0", require: false
+  if RUBY_VERSION >= "3.3" && RUBY_ENGINE == "ruby"
+    gem "duel", ">= 0.3.2", require: false
     gem "duel-retained", require: false
     gem "stackprof", require: false
   end

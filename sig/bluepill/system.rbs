@@ -244,7 +244,7 @@ module Bluepill
 
       def wait_for_spawned: (String cmd, seconds? timeout, Integer pid, Array[IO] pipes) -> CommandResult
 
-      def wait_for_exit: (Integer pid, seconds? timeout) -> Process::Status?
+      def wait_for_exit: (Integer pid, seconds? timeout) -> ::Process::Status?
 
       def kill_spawned_after: (Integer pid, seconds? timeout, String cmd) -> bot
 

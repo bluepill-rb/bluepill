@@ -13,7 +13,7 @@ gem "syslog" if RUBY_VERSION >= "3.4"
 # MRI
 group :development do
   if RUBY_VERSION >= "3.3" && RUBY_ENGINE == "ruby"
-    gem "duel", ">= 0.3.2", require: false
+    gem "duel", ">= 0.4.0", require: false
     gem "duel-retained", require: false
     gem "stackprof", require: false
   end

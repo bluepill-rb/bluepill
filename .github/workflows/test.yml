@@ -26,6 +26,7 @@ jobs:
           - '3.3'
           - '3.4'
           - '4.0'
+          - '4.1'
           - jruby-10.0
           - jruby-10.1
         include:
@@ -59,7 +60,7 @@ jobs:
       - id: type-check-steep
         name: Type check with Steep
         continue-on-error: ${{ matrix.allow-failure == true }}
-        if: matrix.os == 'ubuntu-24.04' && contains(fromJSON('["3.3", "3.4", "4.0"]'), matrix.ruby)
+        if: matrix.os == 'ubuntu-24.04' && contains(fromJSON('["3.3", "3.4", "4.0", "4.1"]'), matrix.ruby)
         run: bundle exec rake steep
       - id: coveralls
         name: Upload coverage to Coveralls

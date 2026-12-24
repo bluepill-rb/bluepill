@@ -27,6 +27,10 @@ Gem::Specification.new do |spec|
 
   spec.required_ruby_version = ">= 3.2"
 
+  # Ruby 4.0 stopped shipping logger as a default gem, so a bundle can load it
+  # only when something in it depends on it
+  spec.add_dependency "logger", ">= 1.5"
+
   # sig has the RBS signatures, and the standard libraries they use in manifest.yaml
   spec.executables = %w[bluepill bpsv]
   # The changelog is linked from the metadata instead, so the gem doesn't

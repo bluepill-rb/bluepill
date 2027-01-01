@@ -129,6 +129,10 @@ module Bluepill
 
       def setup_signal_traps: () -> void
 
+      def terminate: () -> void
+
+      def die_of: (Integer signal) -> void
+
       def setup_logger: () -> void
 
       def setup_pids_dir: () -> void

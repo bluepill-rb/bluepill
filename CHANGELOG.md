@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Stopping or restarting a process right after it starts no longer deletes the daemon's own pid file. A process that bluepill daemonizes is forked from the daemon, and had the daemon's `TERM` and `INT` handlers until it ran its command, so a signal before that made it clean up after the daemon, which was still running. The next `bluepill` command then took the daemon for dead and deleted its socket, and loading the config again started a second daemon ([#80](https://github.com/bluepill-rb/bluepill/issues/80)).
 - Bluepill loads under Bundler on Ruby 4.0 and newer. Ruby 4.0 made `logger` a bundled gem, which a bundle can load only when something in it depends on it, so `require "bluepill"` raised a `LoadError` unless another gem brought it in. Bluepill now depends on `logger`.
 - A tick of an up process is as fast as in 0.3.0 again. Bluepill 0.3.2 checked whether Ruby can fork each time it signaled a process, which made a tick 5% to 8% slower.
 

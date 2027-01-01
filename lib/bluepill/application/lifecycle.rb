@@ -108,10 +108,9 @@ module Bluepill
       #
       # @api private
       def setup_signal_traps
-        terminator = proc do
-          puts "Terminating..."
-          cleanup
-          @running = false
+        daemon_pid = ::Process.pid
+        terminator = lambda do |signal|
+          ::Process.pid.eql?(daemon_pid) ? terminate : die_of(signal)
         end #: ^(Integer signal) -> void
 
         Signal.trap("TERM", &terminator)
@@ -120,6 +119,34 @@ module Bluepill
         Signal.trap("HUP") do
           logger&.reopen
         end
+      end
+
+      # Clean up, and stop the daemon after this tick
+      #
+      # @return [void]
+      #
+      # @api private
+      def terminate
+        puts "Terminating..."
+        cleanup
+        @running = false
+      end
+
+      # Let a signal do what the system does by default: end the process
+      #
+      # A process that the daemon forks has the daemon's traps until it execs
+      # its command. Stopped before that, it would clean up after the daemon,
+      # which is still running. Ruby's own default raises an exception, which
+      # would run the daemon's ensure blocks, so it's the system's.
+      #
+      # @param [Integer] signal the signal's number
+      #
+      # @return [void]
+      #
+      # @api private
+      def die_of(signal)
+        Signal.trap(signal, "SYSTEM_DEFAULT")
+        ::Process.kill(signal, ::Process.pid)
       end
 
       # Create the logger, prefixed with the application's name
